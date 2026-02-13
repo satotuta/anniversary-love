@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สุขสันต์วันวาเลนไทน์ 🖤</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Sarabun', Arial, sans-serif;
+    background:linear-gradient(180deg,#000,#1a0010);
+    color:white;
+    overflow-x: hidden;
+}
+
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:rgba(0,0,0,.6);
+    border:1px solid #ff6fa5;
+    color:#ff6fa5;
+    padding:10px 16px;
+    border-radius:20px;
+    cursor:pointer;
+    z-index:1000;
+}
+
+.section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding: 20px;
+}
+
+.envelope{
+    position:relative;
+    width:340px;
+    height:220px;
+    background:#ff6fa5;
+    border-radius:0 0 22px 22px;
+    cursor:pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    transform-style: preserve-3d;
+}
+
+.flap{
+    position:absolute;
+    inset:0;
+    height: 100%;
+    background:#ff4d88;
+    clip-path:polygon(0 0,100% 0,50% 55%);
+    transform-origin:top;
+    transition:transform 1s ease;
+    z-index: 2;
+}
+
+.envelope.open .flap{
+    transform:rotateX(180deg);
+    z-index: 0;
+}
+
+.letter{
+    position:absolute;
+    top:25px;
+    left:15px;
+    right:15px;
+    background:rgba(255,255,255,0.95);
+    color: #333;
+    padding:28px;
+    border-radius:20px;
+    text-align:center;
+    transform:translateY(0);
+    opacity:0;
+    transition:all 1s ease 0.2s;
+    z-index: 1;
+}
+
+.envelope.open .letter{
+    transform:translateY(-100px);
+    opacity:1;
+    z-index: 10;
+}
+
+h1{
+    color:#d6336c;
+    font-size:1.8em;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+p{
+    white-space:pre-line;
+    color:#555;
+    font-size:1.1em;
+    line-height:1.6;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:25px;
+    width:100%;
+    max-width:540px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.6);
+    margin-bottom: 50px;
+}
+
+.card h1 { color: #ffb3cf; }
+.card p { color: #f2f2f2; }
+
+.gallery{
+    display:flex;
+    gap:15px;
+    overflow-x:auto;
+    margin-top:15px;
+    padding-bottom: 15px;
+}
+
+.gallery img{
+    width:220px;
+    height: 280px;
+    object-fit: cover;
+    border-radius:18px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    flex-shrink: 0; /* ป้องกันรูปโดนบีบ */
+}
+
+.floating-heart{
+    position:fixed;
+    bottom:-30px;
+    animation:floatUp linear infinite;
+    opacity:0.8;
+    z-index: 0;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:0;}
+    20%{opacity:1;}
+    to{transform:translateY(-120vh);opacity:0;}
+}
+
+.burst-text{
+    position:absolute;
+    font-size:18px;
+    font-weight:600;
+    color:#ff9fc7;
+    animation:burst 1s forwards;
+    pointer-events: none;
+    z-index: 20;
+}
+
+@keyframes burst{
+    from{transform:translate(0,0);opacity:1;}
+    to{transform:translate(var(--x),var(--y));opacity:0;}
+}
+
+@media (max-width: 600px){
+    h1{ font-size:1.5em; }
+    .envelope { width: 300px; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">🔊 เพลง</button>
+
+<div class="section">
+    <div class="envelope" onclick="openLetter(event)">
+        <div class="flap"></div>
+        <div class="letter">
+            <h1 id="title"></h1>
+            <p id="text"></p>
+            <div style="font-size:0.8em; color:#999; margin-top:10px;">↓ เลื่อนลงดูรูปข้างล่างนะ</div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="card">
+        <h1>ความทรงจำของเรา</h1>
+        <div class="gallery">
+            <img src="couple.jpg" alt="Memory 1">
+            <img src="IMG_20250921_163554_792.jpg" alt="Memory 2">
+            <img src="IMG20250921160421.jpg" alt="Memory 3">
+            <img src="IMG20250921145922.jpg" alt="Memory 4">
+        </div>
+        <p style="margin-top:20px;">
+รักอ้วนนะ  
+สุขสันต์วันวาเลนไทน์ 🤍
+        </p>
+    </div>
+</div>
+
+<script>
+const titleText="สุขสันต์วันวาเลนไทน์ 🖤";
+const bodyText=`ถึงโบวี่
+ขอบคุณที่เข้ามาเป็นความหมายของทุกวัน
+ขอให้วันนี้เต็มไปด้วยรอยยิ้ม
+และความรักของเรานะ 🤍`;
+
+function typeText(id,text,speed){
+    let i=0;
+    const el=document.getElementById(id);
+    el.innerHTML = "";
+    const timer=setInterval(()=>{
+        el.textContent+=text[i];
+        i++;
+        if(i>=text.length) clearInterval(timer);
+    },speed);
+}
+
+function openLetter(e){
+    const env=document.querySelector(".envelope");
+    if(env.classList.contains("open")) return;
+    env.classList.add("open");
+    burstName(e);
+    setTimeout(()=>{
+        typeText("title",titleText,55);
+        typeText("text",bodyText,35);
+    },800);
+}
+
+function burstName(e){
+    const x = e.clientX; 
+    const y = e.clientY;
+    for(let i=0;i<12;i++){
+        const t=document.createElement("div");
+        t.className="burst-text";
+        t.textContent="โบวี่";
+        t.style.left=x+"px";
+        t.style.top=y+"px";
+        t.style.setProperty("--x",(Math.random()*200-100)+"px");
+        t.style.setProperty("--y",(Math.random()*-200-50)+"px");
+        document.body.appendChild(t);
+        setTimeout(()=>t.remove(),1000);
+    }
+}
+
+function floatingHearts(){
+    const h=document.createElement("div");
+    h.className="floating-heart";
+    h.textContent=Math.random()>0.5?"💖":"🖤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(14+Math.random()*22)+"px";
+    h.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),12000);
+}
+setInterval(floatingHearts,400);
+
+function toggleMusic(){
+    const m=document.getElementById("bgMusic");
+    const b=document.querySelector(".music-btn");
+    if(m.paused){m.play(); b.textContent="🔊 เพลง";}
+    else{m.pause(); b.textContent="🔇 เพลง";}
+}
+</script>
+
+</body>
+</html>
